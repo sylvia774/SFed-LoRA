@@ -1,0 +1,43 @@
+# FedSA presets for scripts/run_experiment.py
+# Each fingerprint covers the template and parameters before local path overrides.
+schema_version: 1
+experiments:
+  fedsa-lora:
+    algorithm: fedsa
+    parameters:
+      variant: lora
+      rank: 512
+      clients: 10
+      sample_clients: 10
+      alpha: 8
+      seed: 0
+      clip: -1.0
+      lr: 0.005
+    source_kind: example
+    source_sha256: 38f52d5e503486661ead66bfc1fbfeb67ad04a82295e466d539720e7736c21cc
+  fedsa-rslora:
+    algorithm: fedsa
+    parameters:
+      variant: rslora
+      rank: 512
+      clients: 10
+      sample_clients: 10
+      alpha: 8
+      seed: 0
+      clip: -1.0
+      lr: 0.005
+    source_kind: example
+    source_sha256: 2bb54d9d210f09c6e0d1ffe9b478147b2d4d88624d4add41af1c9341a488f4d2
+  fedsa-sfed:
+    algorithm: fedsa
+    parameters:
+      variant: sfed
+      rank: 512
+      clients: 10
+      sample_clients: 10
+      alpha: 8
+      seed: 0
+      clip: -1.0
+      lr: 0.005
+    source_kind: example
+    source_sha256: 16b7acd52649e534e42d38234c3cd6ce68170ddf3b3d79ff73da7d2c500485a1

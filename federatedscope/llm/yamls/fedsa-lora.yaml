@@ -1,0 +1,58 @@
+use_gpu: True
+device: 0
+eval_device: 0
+early_stop:
+  patience: 0
+federate:
+  freeze_A: False 
+  mode: standalone
+  client_num: 3
+  total_round_num: 100
+  save_to: "llama_gsm8k_3_sfed-lora.ckpt"
+  save_freq: 100
+  share_local_model: True
+  online_aggr: False
+personalization: 
+  local_param: ['lora_B']
+data:
+  root: data/
+  type: 'alpaca@llm'
+  splitter: 'iid'
+llm:
+  precision:
+    base_dtype: bf16
+    adapter_dtype: fp32
+  tok_len: 512
+  chat:
+    max_len: 512
+  adapter:
+    use: True
+    args: [ { 'adapter_package': 'peft',
+     'adapter_method': 'lora', 
+     'r': 512, 
+     'lora_alpha': 8, 
+     'lora_dropout': 0.05, 
+     'use_rslora': True, 
+     'scale_alpha_by_client_num': True,
+     } ]
+dataloader:
+  batch_size: 1
+model:
+  type: 'meta-llama/Llama-2-7b-hf@huggingface_llm'
+train:
+  local_update_steps: 10
+  batch_or_epoch: batch
+  optimizer:
+    type: SGD
+    lr: 5e-3
+  is_enable_half: False
+criterion:
+  type: CrossEntropyLoss
+trainer:
+  type: llmtrainer
+eval:
+  freq: 2
+  metrics: ['ppl']
+  best_res_update_round_wise_key: val_ppl
+  count_flops: False
+  # sample_num: 60  # Currently only used by the GSM8K data loader.
